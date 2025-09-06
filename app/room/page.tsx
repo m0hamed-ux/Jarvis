@@ -98,9 +98,12 @@ function MyVideoConference() {
     ],
     { onlySubscribed: false },
   );
+  const filteredTracks = tracks.filter(
+    (t) => !t.participant.identity.includes("agent")
+  );
   return (
     <GridLayout
-      tracks={tracks}
+      tracks={filteredTracks}
       style={{ height: '100vh' }}
     >
       <ParticipantTile />

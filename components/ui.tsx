@@ -18,7 +18,7 @@ interface StatusProps {
 }
 export function Loading() {
     return (
-        <div className="w-full h-[100dvh] flex justify-center items-center">
+        <div className="w-full h-[100dvh] flex justify-center items-center bg-black">
             <p className={pixelifySans.className + " relative text-5xl animate-pulse text-[#1fd5f9] px-4 p-2 border-2 border-[#1fd5f9] before:contents-[''] before:absolute before:w-[120%] before:h-[50%] before:bg-black before:top-[50%] before:left-[50%] before:-translate-x-[50%] before:-translate-y-[50%] before:z-[-1] after:contents-[''] after:absolute after:w-[80%] after:h-[120%] after:bg-black after:top-[50%] after:left-[50%] after:-translate-x-[50%] after:-translate-y-[50%] after:z-[-1]"}>
                 Jarvis
             </p>
@@ -40,8 +40,35 @@ export function Controls() {
     return (
         <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-4 bg-white/10 bg-opacity-50 p-2 rounded-full backdrop-blur-md border border-white/20">
             <IconButton status={localParticipant?.isMicrophoneEnabled} onClick={() => {localParticipant.setMicrophoneEnabled(!localParticipant?.isMicrophoneEnabled)}} icon={<FaMicrophone size={20} color='white'/>} />
-            <IconButton status={localParticipant?.isCameraEnabled} onClick={() => {localParticipant.setMicrophoneEnabled(true); localParticipant.setCameraEnabled(!localParticipant?.isCameraEnabled) }} icon={<FaCamera size={20} color='white'/>} />
-            <IconButton status={localParticipant?.isScreenShareEnabled} onClick={() => {localParticipant.setMicrophoneEnabled(true); localParticipant.setScreenShareEnabled(!localParticipant?.isScreenShareEnabled)}} icon={<TbScreenShare size={20} color='white'/>} />
+            <IconButton status={localParticipant?.isCameraEnabled} onClick={() => {
+                try {
+                    localParticipant.setMicrophoneEnabled(true);
+                    localParticipant.setCameraEnabled(!localParticipant?.isCameraEnabled, { facingMode: 'environment' });
+                } catch (e) {
+                    alert("Error");
+                }
+            }} icon={<FaCamera size={20} color='white'/>} />
+            <IconButton status={localParticipant?.isScreenShareEnabled} onClick={() => {
+                try{
+                    localParticipant.setMicrophoneEnabled(true); localParticipant.setScreenShareEnabled(!localParticipant?.isScreenShareEnabled)
+                } catch(e){
+                    alert("This feature is only for PC");
+                }
+            }} icon={<TbScreenShare size={20} color='white'/>} />
+            <IconButton
+                status={false}
+                onClick={() => {
+                    if (typeof window !== "undefined") {
+                        window.location.href = "/";
+                    }
+                }}
+                icon={
+                    <svg width="20" height="20" viewBox="0 0 24 24" stroke="white" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                }
+            />
         </div>
     )
 }
